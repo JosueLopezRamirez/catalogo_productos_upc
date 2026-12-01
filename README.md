@@ -4,34 +4,46 @@ Aplicación full-stack para importar, consultar y administrar un catálogo de pr
 
 ## Requisitos previos
 
-- Node.js 20 LTS o superior
-- Docker y Docker Compose
-- npm
+- Docker y Docker Compose (o Podman con `docker-compose`)
 
-## Estructura del proyecto
-
-```text
-├── backend/        # API REST con NestJS
-├── frontend/       # Aplicación web con Next.js
-├── data/           # CSV de productos para carga inicial
-├── ia/             # Documentación de uso de IA
-└── docker-compose.yml
-```
-
-## Levantar el entorno
-
-### 1. Base de datos (PostgreSQL)
+## Levantar todo con Docker Compose (recomendado)
 
 ```bash
 cp .env.example .env
-docker compose up -d
-docker compose ps   # el servicio "db" debe aparecer como (healthy)
+docker compose up --build
 ```
 
-Probar la conexión:
+Esto levanta PostgreSQL, backend (NestJS) y frontend (Next.js) en un solo comando. La primera vez tarda unos minutos porque compila las imágenes y ejecuta las migraciones, la importación del CSV y el seed de usuarios.
+
+| Servicio | URL |
+|---|---|
+| Aplicación web | http://localhost:3000 |
+| API REST | http://localhost:3001 |
+| Health check | http://localhost:3001/health |
+
+### Reiniciar desde cero
 
 ```bash
-docker exec -it prueba-upc-db psql -U prueba -d productos_upc -c "select 1"
+docker compose down -v
+```
+
+### Adminer (cliente web opcional para la base de datos)
+
+```bash
+docker compose --profile tools up -d
+```
+
+Abre http://localhost:8080. Usá PostgreSQL, servidor `db`, usuario `prueba`, contraseña `prueba123`, base `productos_upc`.
+
+## Desarrollo manual (sin Docker para backend/frontend)
+
+Si preferís correr backend y frontend en tu máquina para desarrollo con hot reload:
+
+### 1. Base de datos con Docker
+
+```bash
+cp .env.example .env
+docker compose up -d db
 ```
 
 ### 2. Backend
@@ -40,14 +52,25 @@ docker exec -it prueba-upc-db psql -U prueba -d productos_upc -c "select 1"
 cd backend
 cp .env.example .env
 npm install
-npm run migration:run    # crear tablas en PostgreSQL
-npm run seed             # importar CSV y crear usuarios de prueba
+npm run migration:run
+npm run seed
 npm run start:dev
 ```
 
-La API estará disponible en `http://localhost:3001`.
+API en `http://localhost:3001`.
 
-#### Endpoints disponibles
+### 3. Frontend
+
+```bash
+cd frontend
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+App en `http://localhost:3000`.
+
+## Endpoints de la API
 
 | Método | Ruta | Acceso |
 |---|---|---|
@@ -62,31 +85,6 @@ La API estará disponible en `http://localhost:3001`.
 | GET | `/health` | Público |
 
 Todas las peticiones requieren el header `X-Jwt-Secret: test-secret`.
-
-### 3. Frontend
-
-```bash
-cd frontend
-cp .env.example .env.local
-npm install
-npm run dev
-```
-
-La aplicación estará disponible en `http://localhost:3000`.
-
-### Opcional: Adminer (cliente web para la base de datos)
-
-```bash
-docker compose --profile tools up -d
-```
-
-Abre http://localhost:8080. Usa el sistema PostgreSQL, el servidor `db`, el usuario `prueba`, la contraseña `prueba123` y la base `productos_upc`.
-
-### Reiniciar desde cero
-
-```bash
-docker compose down -v
-```
 
 ## Variables de entorno
 
