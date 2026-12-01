@@ -51,7 +51,6 @@ export default function EditProductPage({ params }: Props) {
           ? err.message
           : 'Error al actualizar producto',
       );
-      throw err; // rethrow so ProductForm can catch
     } finally {
       setSaving(false);
     }

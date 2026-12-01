@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { getProducts } from '../services/products.service';
 import type { Product } from '../types/product.types';
@@ -40,9 +41,9 @@ export function ProductList() {
       <div style={styles.header}>
         <h2 style={styles.title}>Listado de productos</h2>
         {isAdmin && (
-          <a href="/products/new" style={styles.addButton}>
+          <Link href="/products/new" style={styles.addButton}>
             + Nuevo producto
-          </a>
+          </Link>
         )}
       </div>
 

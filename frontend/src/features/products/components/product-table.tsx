@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import type { Product } from '../types/product.types';
 import { DeleteButton } from './delete-button';
 
@@ -47,9 +48,9 @@ export function ProductTable({
         {products.map((product) => (
           <tr key={product.id} style={styles.tr}>
             <td style={styles.td}>
-              <a href={`/products/${product.id}`} style={styles.link}>
+              <Link href={`/products/${product.id}`} style={styles.link}>
                 {product.description}
-              </a>
+              </Link>
             </td>
             <td style={styles.td}>{product.upcCode}</td>
             <td style={styles.td}>{product.categoryCode}</td>
@@ -63,12 +64,12 @@ export function ProductTable({
             {isAdmin && (
               <td style={styles.td}>
                 <div style={styles.actions}>
-                  <a
+                  <Link
                     href={`/products/${product.id}/edit`}
                     style={styles.editLink}
                   >
                     Editar
-                  </a>
+                  </Link>
                   <DeleteButton
                     productId={product.id}
                     productDescription={product.description}

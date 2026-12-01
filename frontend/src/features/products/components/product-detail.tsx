@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { getProduct } from '../services/products.service';
 import type { Product } from '../types/product.types';
@@ -102,9 +103,9 @@ export function ProductDetail({ productId }: ProductDetailProps) {
         <DetailRow label="Modificado por" value={product.modifiedBy} />
       </div>
 
-      <a href="/products" style={styles.backLink}>
+      <Link href="/products" style={styles.backLink}>
         ← Volver al listado
-      </a>
+      </Link>
     </div>
   );
 }
