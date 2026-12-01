@@ -7,6 +7,7 @@ import { SubcategoriesModule } from './features/subcategories/subcategories.modu
 import { ProductsModule } from './features/products/products.module.js';
 import { AuthModule } from './features/auth/auth.module.js';
 import { CatalogImportModule } from './features/catalog-import/catalog-import.module.js';
+import { HealthModule } from './features/health/health.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { CatalogImportModule } from './features/catalog-import/catalog-import.mo
     ProductsModule,
     AuthModule,
     CatalogImportModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
