@@ -1,9 +1,20 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { DatabaseModule } from './shared/database/database.module.js';
+import { CategoriesModule } from './features/categories/categories.module.js';
+import { SubcategoriesModule } from './features/subcategories/subcategories.module.js';
+import { ProductsModule } from './features/products/products.module.js';
+import { AuthModule } from './features/auth/auth.module.js';
 
 @Module({
-  imports: [],
+  imports: [
+    DatabaseModule,
+    CategoriesModule,
+    SubcategoriesModule,
+    ProductsModule,
+    AuthModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
