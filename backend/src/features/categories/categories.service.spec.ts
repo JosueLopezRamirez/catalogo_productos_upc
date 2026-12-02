@@ -2,13 +2,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import type { ObjectLiteral, Repository } from 'typeorm';
 
 import { CategoriesService } from './categories.service.js';
 import { Category } from './entities/category.entity.js';
 import { Subcategory } from '../subcategories/entities/subcategory.entity.js';
 
-type MockRepo<T = any> = Partial<Record<keyof Repository<T>, ReturnType<typeof vi.fn>>>;
+type MockRepo<T extends ObjectLiteral = any> = Partial<Record<keyof Repository<T>, ReturnType<typeof vi.fn>>>;
 
 describe('CategoriesService', () => {
   let service: CategoriesService;
