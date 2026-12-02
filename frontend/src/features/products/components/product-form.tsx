@@ -166,15 +166,22 @@ export function ProductForm({
   const busy = submitting || externalLoading;
 
   return (
-    <form onSubmit={handleSubmit} style={styles.form}>
-      <h2 style={styles.title}>
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4 max-w-xl mx-auto mt-8 p-6 border border-gray-200 rounded-lg bg-white"
+    >
+      <h2 className="text-xl font-semibold text-gray-900">
         {isEdit ? 'Editar producto' : 'Nuevo producto'}
       </h2>
 
-      {error && <div style={styles.error}>{error}</div>}
+      {error && (
+        <div className="text-red-700 bg-red-50 px-3 py-2 rounded text-sm">
+          {error}
+        </div>
+      )}
 
-      <div style={styles.field}>
-        <label htmlFor="upcCode" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="upcCode" className="text-sm font-medium text-gray-700">
           Código UPC
         </label>
         <input
@@ -182,14 +189,17 @@ export function ProductForm({
           type="text"
           value={upcCode}
           onChange={(e) => setUpcCode(e.target.value)}
-          style={styles.input}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           maxLength={14}
           disabled={busy}
         />
       </div>
 
-      <div style={styles.field}>
-        <label htmlFor="description" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="description"
+          className="text-sm font-medium text-gray-700"
+        >
           Descripción
         </label>
         <input
@@ -197,20 +207,20 @@ export function ProductForm({
           type="text"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          style={styles.input}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           disabled={busy}
         />
       </div>
 
-      <div style={styles.field}>
-        <label htmlFor="category" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="category" className="text-sm font-medium text-gray-700">
           Categoría
         </label>
         <select
           id="category"
           value={categoryCode}
           onChange={(e) => handleCategoryChange(e.target.value)}
-          style={styles.select}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           disabled={busy}
         >
           <option value="">Seleccionar categoría</option>
@@ -222,15 +232,18 @@ export function ProductForm({
         </select>
       </div>
 
-      <div style={styles.field}>
-        <label htmlFor="subcategory" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="subcategory"
+          className="text-sm font-medium text-gray-700"
+        >
           Subcategoría
         </label>
         <select
           id="subcategory"
           value={subCategoryCode}
           onChange={(e) => setSubCategoryCode(e.target.value)}
-          style={styles.select}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           disabled={busy || !categoryCode}
         >
           <option value="">Seleccionar subcategoría</option>
@@ -242,8 +255,11 @@ export function ProductForm({
         </select>
       </div>
 
-      <div style={styles.field}>
-        <label htmlFor="dateAdded" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="dateAdded"
+          className="text-sm font-medium text-gray-700"
+        >
           Fecha de creación
         </label>
         <input
@@ -251,13 +267,16 @@ export function ProductForm({
           type="datetime-local"
           value={dateAdded}
           onChange={(e) => setDateAdded(e.target.value)}
-          style={styles.input}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           disabled={busy}
         />
       </div>
 
-      <div style={styles.field}>
-        <label htmlFor="updatedDate" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="updatedDate"
+          className="text-sm font-medium text-gray-700"
+        >
           Fecha de modificación
         </label>
         <input
@@ -265,13 +284,13 @@ export function ProductForm({
           type="datetime-local"
           value={updatedDate}
           onChange={(e) => setUpdatedDate(e.target.value)}
-          style={styles.input}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           disabled={busy}
         />
       </div>
 
-      <div style={styles.field}>
-        <label htmlFor="addedBy" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="addedBy" className="text-sm font-medium text-gray-700">
           Agregado por
         </label>
         <input
@@ -279,13 +298,16 @@ export function ProductForm({
           type="text"
           value={addedBy}
           onChange={(e) => setAddedBy(e.target.value)}
-          style={styles.input}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           disabled={busy}
         />
       </div>
 
-      <div style={styles.field}>
-        <label htmlFor="modifiedBy" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="modifiedBy"
+          className="text-sm font-medium text-gray-700"
+        >
           Modificado por
         </label>
         <input
@@ -293,7 +315,7 @@ export function ProductForm({
           type="text"
           value={modifiedBy}
           onChange={(e) => setModifiedBy(e.target.value)}
-          style={styles.input}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           disabled={busy}
         />
       </div>
@@ -301,10 +323,7 @@ export function ProductForm({
       <button
         type="submit"
         disabled={busy}
-        style={{
-          ...styles.button,
-          ...(busy ? styles.buttonDisabled : {}),
-        }}
+        className="px-4 py-2 bg-gray-900 text-white rounded text-base cursor-pointer mt-2 hover:bg-gray-800 disabled:opacity-50"
       >
         {submitting
           ? 'Guardando…'
@@ -323,71 +342,3 @@ function toDatetimeLocal(isoString: string): string {
     .toISOString()
     .slice(0, 16);
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1rem',
-    maxWidth: '500px',
-    margin: '2rem auto',
-    padding: '2rem',
-    border: '1px solid #e0e0e0',
-    borderRadius: '8px',
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: '1.25rem',
-    fontWeight: 600,
-    margin: 0,
-    color: '#171717',
-    textAlign: 'center',
-  },
-  field: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.25rem',
-  },
-  label: {
-    fontSize: '0.875rem',
-    fontWeight: 500,
-    color: '#333',
-  },
-  input: {
-    padding: '0.5rem 0.75rem',
-    border: '1px solid #ccc',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    color: '#171717',
-    backgroundColor: '#fff',
-  },
-  select: {
-    padding: '0.5rem 0.75rem',
-    border: '1px solid #ccc',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    color: '#171717',
-    backgroundColor: '#fff',
-  },
-  button: {
-    padding: '0.5rem 1rem',
-    backgroundColor: '#171717',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    cursor: 'pointer',
-    marginTop: '0.5rem',
-  },
-  buttonDisabled: {
-    opacity: 0.5,
-    cursor: 'not-allowed',
-  },
-  error: {
-    color: '#d32f2f',
-    backgroundColor: '#ffebee',
-    padding: '0.5rem 0.75rem',
-    borderRadius: '4px',
-    fontSize: '0.875rem',
-  },
-};

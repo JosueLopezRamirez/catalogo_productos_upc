@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { deleteProduct } from '../services/products.service';
 
 interface DeleteButtonProps {
@@ -14,104 +15,51 @@ export function DeleteButton({
   productDescription,
   onDeleted,
 }: DeleteButtonProps) {
-  const [showConfirm, setShowConfirm] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   async function handleDelete() {
-    setLoading(true);
-    setError(null);
+    setDeleting(true);
     try {
       await deleteProduct(String(productId));
+      toast.success(`"${productDescription}" eliminado`);
       onDeleted();
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Error al eliminar producto',
-      );
+    } catch {
+      toast.error('Error al eliminar el producto');
     } finally {
-      setLoading(false);
+      setDeleting(false);
+      setConfirming(false);
     }
   }
 
-  if (showConfirm) {
+  if (confirming) {
     return (
-      <div style={styles.confirmWrapper}>
-        <span style={styles.confirmText}>
-          ¿Eliminar &ldquo;{productDescription}&rdquo;?
-        </span>
-        <div style={styles.confirmActions}>
-          <button
-            onClick={handleDelete}
-            disabled={loading}
-            style={{ ...styles.btnDanger, ...(loading ? styles.btnDisabled : {}) }}
-          >
-            {loading ? 'Eliminando…' : 'Sí'}
-          </button>
-          <button
-            onClick={() => {
-              setShowConfirm(false);
-              setError(null);
-            }}
-            disabled={loading}
-            style={{ ...styles.btnNeutral, ...(loading ? styles.btnDisabled : {}) }}
-          >
-            No
-          </button>
-        </div>
-        {error && <div style={styles.error}>{error}</div>}
+      <div className="flex items-center gap-2">
+        <span className="text-sm text-gray-600">¿Eliminar?</span>
+        <button
+          onClick={handleDelete}
+          disabled={deleting}
+          className="px-2 py-1 text-xs bg-red-600 text-white border-none rounded hover:bg-red-700 disabled:opacity-50"
+        >
+          {deleting ? 'Eliminando…' : 'Sí'}
+        </button>
+        <button
+          onClick={() => setConfirming(false)}
+          disabled={deleting}
+          className="px-2 py-1 text-xs border border-gray-300 rounded text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+        >
+          No
+        </button>
       </div>
     );
   }
 
   return (
     <button
-      onClick={() => setShowConfirm(true)}
-      style={styles.btnDanger}
+      onClick={() => setConfirming(true)}
+      className="px-2 py-1 text-xs bg-red-600 text-white border-none rounded hover:bg-red-700"
     >
       Eliminar
     </button>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  btnDanger: {
-    padding: '0.25rem 0.5rem',
-    fontSize: '0.8rem',
-    backgroundColor: '#d32f2f',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    cursor: 'pointer',
-  },
-  btnNeutral: {
-    padding: '0.25rem 0.5rem',
-    fontSize: '0.8rem',
-    backgroundColor: '#e0e0e0',
-    color: '#333',
-    border: 'none',
-    borderRadius: '4px',
-    cursor: 'pointer',
-  },
-  btnDisabled: {
-    opacity: 0.5,
-    cursor: 'not-allowed',
-  },
-  confirmWrapper: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.25rem',
-    alignItems: 'flex-start',
-  },
-  confirmText: {
-    fontSize: '0.8rem',
-    color: '#333',
-  },
-  confirmActions: {
-    display: 'flex',
-    gap: '0.5rem',
-  },
-  error: {
-    color: '#d32f2f',
-    fontSize: '0.75rem',
-  },
-};

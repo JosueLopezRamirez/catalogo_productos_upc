@@ -25,48 +25,73 @@ export function ProductTable({
 }: ProductTableProps) {
   if (products.length === 0) {
     return (
-      <p style={{ textAlign: 'center', color: '#666', padding: '2rem' }}>
+      <p className="text-center text-gray-500 py-8">
         No hay productos para mostrar.
       </p>
     );
   }
 
   return (
-    <table style={styles.table}>
+    <table className="w-full border-collapse bg-white rounded-lg overflow-hidden border border-gray-200">
       <thead>
         <tr>
-          <th style={styles.th}>Descripción</th>
-          <th style={styles.th}>UPC</th>
-          <th style={styles.th}>Categoría</th>
-          <th style={styles.th}>Subcategoría</th>
-          <th style={styles.th}>Fecha creación</th>
-          <th style={styles.th}>Fecha modificación</th>
-          {isAdmin && <th style={styles.th}>Acciones</th>}
+          <th className="text-left px-4 py-3 bg-gray-50 border-b-2 border-gray-200 text-sm font-semibold text-gray-700">
+            Descripción
+          </th>
+          <th className="text-left px-4 py-3 bg-gray-50 border-b-2 border-gray-200 text-sm font-semibold text-gray-700">
+            UPC
+          </th>
+          <th className="text-left px-4 py-3 bg-gray-50 border-b-2 border-gray-200 text-sm font-semibold text-gray-700">
+            Categoría
+          </th>
+          <th className="text-left px-4 py-3 bg-gray-50 border-b-2 border-gray-200 text-sm font-semibold text-gray-700">
+            Subcategoría
+          </th>
+          <th className="text-left px-4 py-3 bg-gray-50 border-b-2 border-gray-200 text-sm font-semibold text-gray-700">
+            Fecha creación
+          </th>
+          <th className="text-left px-4 py-3 bg-gray-50 border-b-2 border-gray-200 text-sm font-semibold text-gray-700">
+            Fecha modificación
+          </th>
+          {isAdmin && (
+            <th className="text-left px-4 py-3 bg-gray-50 border-b-2 border-gray-200 text-sm font-semibold text-gray-700">
+              Acciones
+            </th>
+          )}
         </tr>
       </thead>
       <tbody>
         {products.map((product) => (
-          <tr key={product.id} style={styles.tr}>
-            <td style={styles.td}>
-              <Link href={`/products/${product.id}`} style={styles.link}>
+          <tr key={product.id} className="border-b border-gray-100">
+            <td className="px-4 py-2.5 text-sm text-gray-700">
+              <Link
+                href={`/products/${product.id}`}
+                className="text-blue-700 no-underline font-medium hover:underline"
+              >
                 {product.description}
               </Link>
             </td>
-            <td style={styles.td}>{product.upcCode}</td>
-            <td style={styles.td}>{product.categoryCode}</td>
-            <td style={styles.td}>{product.subCategoryCode}</td>
-            <td style={styles.td}>
+            <td className="px-4 py-2.5 text-sm text-gray-700">
+              {product.upcCode}
+            </td>
+            <td className="px-4 py-2.5 text-sm text-gray-700">
+              {product.categoryCode}
+            </td>
+            <td className="px-4 py-2.5 text-sm text-gray-700">
+              {product.subCategoryCode}
+            </td>
+            <td className="px-4 py-2.5 text-sm text-gray-700">
               {formatDate(product.dateAdded)}
             </td>
-            <td style={styles.td}>
+            <td className="px-4 py-2.5 text-sm text-gray-700">
               {formatDate(product.updatedDate)}
             </td>
             {isAdmin && (
-              <td style={styles.td}>
-                <div style={styles.actions}>
+              <td className="px-4 py-2.5 text-sm text-gray-700">
+                <div className="flex gap-2 items-center">
                   <Link
                     href={`/products/${product.id}/edit`}
-                    style={styles.editLink}
+                    className="px-2 py-1 text-xs bg-blue-600 text-white border-none rounded no-underline hover:bg-blue-700"
                   >
                     Editar
                   </Link>
@@ -84,50 +109,3 @@ export function ProductTable({
     </table>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  table: {
-    width: '100%',
-    borderCollapse: 'collapse',
-    backgroundColor: '#fff',
-    borderRadius: '8px',
-    overflow: 'hidden',
-    border: '1px solid #e0e0e0',
-  },
-  th: {
-    textAlign: 'left',
-    padding: '0.75rem 1rem',
-    backgroundColor: '#f5f5f5',
-    borderBottom: '2px solid #e0e0e0',
-    fontSize: '0.85rem',
-    fontWeight: 600,
-    color: '#333',
-  },
-  tr: {
-    borderBottom: '1px solid #eee',
-  },
-  td: {
-    padding: '0.6rem 1rem',
-    fontSize: '0.85rem',
-    color: '#333',
-  },
-  link: {
-    color: '#1565c0',
-    textDecoration: 'none',
-    fontWeight: 500,
-  },
-  editLink: {
-    padding: '0.25rem 0.5rem',
-    fontSize: '0.8rem',
-    backgroundColor: '#1976d2',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    textDecoration: 'none',
-  },
-  actions: {
-    display: 'flex',
-    gap: '0.5rem',
-    alignItems: 'center',
-  },
-};

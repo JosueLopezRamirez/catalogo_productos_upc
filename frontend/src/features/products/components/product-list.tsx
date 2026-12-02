@@ -37,20 +37,29 @@ export function ProductList() {
   }, [fetchProducts]);
 
   return (
-    <div style={styles.container}>
-      <div style={styles.header}>
-        <h2 style={styles.title}>Listado de productos</h2>
+    <div className="max-w-6xl mx-auto">
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-xl font-semibold text-gray-900">
+          Listado de productos
+        </h2>
         {isAdmin && (
-          <Link href="/products/new" style={styles.addButton}>
+          <Link
+            href="/products/new"
+            className="px-3 py-2 bg-green-700 text-white rounded no-underline text-sm font-medium hover:bg-green-800"
+          >
             + Nuevo producto
           </Link>
         )}
       </div>
 
-      {error && <div style={styles.error}>{error}</div>}
+      {error && (
+        <div className="text-red-700 bg-red-50 px-3 py-2 rounded text-sm mb-4">
+          {error}
+        </div>
+      )}
 
       {loading ? (
-        <p style={{ textAlign: 'center', color: '#666' }}>
+        <p className="text-center text-gray-500 py-8">
           Cargando productos…
         </p>
       ) : (
@@ -63,39 +72,3 @@ export function ProductList() {
     </div>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    maxWidth: '1100px',
-    margin: '0 auto',
-  },
-  header: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: '1rem',
-  },
-  title: {
-    fontSize: '1.25rem',
-    fontWeight: 600,
-    color: '#171717',
-    margin: 0,
-  },
-  addButton: {
-    padding: '0.5rem 1rem',
-    backgroundColor: '#2e7d32',
-    color: '#fff',
-    borderRadius: '4px',
-    textDecoration: 'none',
-    fontSize: '0.9rem',
-    fontWeight: 500,
-  },
-  error: {
-    color: '#d32f2f',
-    backgroundColor: '#ffebee',
-    padding: '0.5rem 0.75rem',
-    borderRadius: '4px',
-    fontSize: '0.875rem',
-    marginBottom: '1rem',
-  },
-};

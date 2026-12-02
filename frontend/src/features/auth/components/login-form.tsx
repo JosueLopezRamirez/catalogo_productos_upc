@@ -32,13 +32,22 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={styles.form}>
-      <h1 style={styles.title}>Iniciar sesión</h1>
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4 max-w-sm mx-auto mt-16 p-8 border border-gray-200 rounded-lg bg-white"
+    >
+      <h1 className="text-2xl font-semibold text-center text-gray-900">
+        Iniciar sesión
+      </h1>
 
-      {error && <div style={styles.error}>{error}</div>}
+      {error && (
+        <div className="text-red-700 bg-red-50 px-3 py-2 rounded text-sm">
+          {error}
+        </div>
+      )}
 
-      <div style={styles.field}>
-        <label htmlFor="email" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="email" className="text-sm font-medium text-gray-700">
           Correo electrónico
         </label>
         <input
@@ -46,15 +55,15 @@ export function LoginForm() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          style={styles.input}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           required
           autoComplete="email"
           disabled={isLoading}
         />
       </div>
 
-      <div style={styles.field}>
-        <label htmlFor="password" style={styles.label}>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="password" className="text-sm font-medium text-gray-700">
           Contraseña
         </label>
         <input
@@ -62,72 +71,20 @@ export function LoginForm() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          style={styles.input}
+          className="px-3 py-2 border border-gray-300 rounded text-base text-gray-900 bg-white disabled:opacity-50"
           required
           autoComplete="current-password"
           disabled={isLoading}
         />
       </div>
 
-      <button type="submit" style={styles.button} disabled={isLoading}>
+      <button
+        type="submit"
+        disabled={isLoading}
+        className="px-4 py-2 bg-gray-900 text-white rounded text-base cursor-pointer mt-2 hover:bg-gray-800 disabled:opacity-50"
+      >
         {submitting ? 'Ingresando…' : 'Ingresar'}
       </button>
     </form>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1rem',
-    maxWidth: '400px',
-    margin: '4rem auto',
-    padding: '2rem',
-    border: '1px solid #e0e0e0',
-    borderRadius: '8px',
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: '1.5rem',
-    fontWeight: 600,
-    textAlign: 'center',
-    margin: 0,
-    color: '#171717',
-  },
-  field: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.25rem',
-  },
-  label: {
-    fontSize: '0.875rem',
-    fontWeight: 500,
-    color: '#333',
-  },
-  input: {
-    padding: '0.5rem 0.75rem',
-    border: '1px solid #ccc',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    color: '#171717',
-    backgroundColor: '#fff',
-  },
-  button: {
-    padding: '0.5rem 1rem',
-    backgroundColor: '#171717',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    cursor: 'pointer',
-    marginTop: '0.5rem',
-  },
-  error: {
-    color: '#d32f2f',
-    backgroundColor: '#ffebee',
-    padding: '0.5rem 0.75rem',
-    borderRadius: '4px',
-    fontSize: '0.875rem',
-  },
-};

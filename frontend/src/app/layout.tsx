@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Toaster } from 'sonner';
 import { AuthProvider } from '@/features/auth/hooks/use-auth';
 import './globals.css';
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <AuthProvider>{children}</AuthProvider>
+        <Toaster position="top-right" richColors closeButton />
       </body>
     </html>
   );
