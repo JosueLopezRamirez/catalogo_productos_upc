@@ -16,7 +16,7 @@ export class Product {
   @Column({ type: 'varchar', length: 14, unique: true, nullable: false })
   upcCode: string;
 
-  @Column({ type: 'varchar', nullable: false })
+  @Column({ type: 'varchar', length: 500, nullable: false })
   description: string;
 
   @ManyToOne('Category', { nullable: false })
@@ -37,9 +37,9 @@ export class Product {
   @Column({ type: 'timestamptz', nullable: false })
   updatedDate: Date;
 
-  @Column({ type: 'varchar', nullable: false })
+  @Column({ type: 'varchar', length: 100, nullable: false })
   addedBy: string;
 
-  @Column({ type: 'varchar', nullable: false })
+  @Column({ type: 'varchar', length: 100, nullable: false })
   modifiedBy: string;
 }

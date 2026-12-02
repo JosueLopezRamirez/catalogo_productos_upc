@@ -1,57 +1,62 @@
+import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { CatalogImportService } from './features/catalog-import/catalog-import.service.js';
 
+const logger = new Logger('Seed');
+
 async function bootstrap() {
-  console.log('🚀 Iniciando importación del catálogo...\n');
+  logger.log('Iniciando importación del catálogo…');
 
   const app = await NestFactory.createApplicationContext(AppModule);
   const importService = app.get(CatalogImportService);
 
   const result = await importService.importAll();
 
-  // ── Spanish-language summary ──
-  console.log('═══════════════════════════════════════════');
-  console.log('       RESUMEN DE IMPORTACIÓN');
-  console.log('═══════════════════════════════════════════');
-  console.log(` Estado:            ${result.status === 'success' ? '✅ Éxito' : result.status === 'partial' ? '⚠️  Parcial' : '❌ Falló'}`);
-  console.log(` Filas en CSV:      ${result.totalRows}`);
-  console.log(` Procesadas:        ${result.processedRows}`);
-  console.log(` Omitidas:          ${result.skippedRows}`);
-  console.log('───────────────────────────────────────────');
-  console.log(' Categorías:');
-  console.log(`   Nuevas:          ${result.categories.created}`);
-  console.log(`   Existentes:      ${result.categories.existing}`);
-  console.log(' Subcategorías:');
-  console.log(`   Nuevas:          ${result.subcategories.created}`);
-  console.log(`   Existentes:      ${result.subcategories.existing}`);
-  console.log(' Productos:');
-  console.log(`   Nuevos:          ${result.products.created}`);
-  console.log(`   Existentes:      ${result.products.existing}`);
-  console.log(' Usuarios:');
-  console.log(`   Nuevos:          ${result.users.created}`);
-  console.log(`   Existentes:      ${result.users.existing}`);
-  console.log('═══════════════════════════════════════════');
+  const rows: string[] = [];
+  rows.push('═══════════════════════════════════════════');
+  rows.push('       RESUMEN DE IMPORTACIÓN');
+  rows.push('═══════════════════════════════════════════');
+  rows.push(` Estado:            ${result.status === 'success' ? '✅ Éxito' : result.status === 'partial' ? '⚠️  Parcial' : '❌ Falló'}`);
+  rows.push(` Filas en CSV:      ${result.totalRows}`);
+  rows.push(` Procesadas:        ${result.processedRows}`);
+  rows.push(` Omitidas:          ${result.skippedRows}`);
+  rows.push('───────────────────────────────────────────');
+  rows.push(' Categorías:');
+  rows.push(`   Nuevas:          ${result.categories.created}`);
+  rows.push(`   Existentes:      ${result.categories.existing}`);
+  rows.push(' Subcategorías:');
+  rows.push(`   Nuevas:          ${result.subcategories.created}`);
+  rows.push(`   Existentes:      ${result.subcategories.existing}`);
+  rows.push(' Productos:');
+  rows.push(`   Nuevos:          ${result.products.created}`);
+  rows.push(`   Existentes:      ${result.products.existing}`);
+  rows.push(' Usuarios:');
+  rows.push(`   Nuevos:          ${result.users.created}`);
+  rows.push(`   Existentes:      ${result.users.existing}`);
+  rows.push('═══════════════════════════════════════════');
+
+  logger.log(rows.join('\n'));
 
   if (result.warnings.length > 0) {
-    console.log(`\n⚠️  Advertencias (${result.warnings.length}):`);
+    logger.warn(`Advertencias (${result.warnings.length}):`);
     for (const w of result.warnings) {
-      console.log(`   [${w.row}] ${w.field}: ${w.message} → ${w.fix}`);
+      logger.warn(`  [${w.row}] ${w.field}: ${w.message} → ${w.fix}`);
     }
   }
 
   if (result.errors.length > 0) {
-    console.log(`\n❌ Errores (${result.errors.length}):`);
+    logger.error(`Errores (${result.errors.length}):`);
     for (const e of result.errors) {
-      console.log(`   [${e.row}] ${e.message}`);
+      logger.error(`  [${e.row}] ${e.message}`);
     }
   }
 
-  console.log('\n✅ Importación completada.');
+  logger.log('Importación completada.');
   await app.close();
 }
 
 bootstrap().catch((err) => {
-  console.error('❌ Error fatal durante la importación:', err);
+  logger.error('Error fatal durante la importación', (err as Error).stack);
   process.exit(1);
 });

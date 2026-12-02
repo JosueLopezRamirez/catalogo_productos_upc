@@ -70,12 +70,14 @@ export class ProductsService {
     });
 
     const saved = await this.productRepo.save(product);
-    // Reload with relations so category/subcategory codes are available
     const reloaded = await this.productRepo.findOne({
       where: { id: saved.id },
       relations: { category: true, subcategory: true },
     });
-    return this.toResponse(reloaded!);
+    if (!reloaded) {
+      throw new BadRequestException('Error al recargar el producto');
+    }
+    return this.toResponse(reloaded);
   }
 
   async update(idOrUpc: string, dto: UpdateProductDto): Promise<ProductResponse> {
@@ -124,12 +126,14 @@ export class ProductsService {
     if (dto.modifiedBy) product.modifiedBy = dto.modifiedBy;
 
     const saved = await this.productRepo.save(product);
-    // Reload with relations so category/subcategory codes are available
     const reloaded = await this.productRepo.findOne({
       where: { id: saved.id },
       relations: { category: true, subcategory: true },
     });
-    return this.toResponse(reloaded!);
+    if (!reloaded) {
+      throw new BadRequestException('Error al recargar el producto');
+    }
+    return this.toResponse(reloaded);
   }
 
   async remove(idOrUpc: string): Promise<void> {
@@ -159,19 +163,6 @@ export class ProductsService {
   }
 
   private async validateDto(dto: CreateProductDto): Promise<void> {
-    if (!dto.upcCode) {
-      throw new BadRequestException('El código UPC es requerido');
-    }
-    if (!dto.description) {
-      throw new BadRequestException('La descripción es requerida');
-    }
-    if (!dto.categoryCode) {
-      throw new BadRequestException('El código de categoría es requerido');
-    }
-    if (!dto.subCategoryCode) {
-      throw new BadRequestException('El código de subcategoría es requerido');
-    }
-
     const existing = await this.productRepo.findOne({ where: { upcCode: dto.upcCode } });
     if (existing) {
       throw new BadRequestException('El código UPC ya existe');
